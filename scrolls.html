@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>圣诞王国 · 3岁小公主加冕诏书 &amp; 7岁皇家骑士任命书（A4可打印）</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #ece5dc;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", "PingFang SC", Georgia, serif;
+      color: #3a2621;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 24px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .inputs input {
+      padding: 6px 10px;
+      border: 1px solid #d5c8b8;
+      border-radius: 8px;
+      width: 110px;
+      font-size: 14px;
+    }
+    .btn {
+      background: #7d2933;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #641e27; }
+
+    .page {
+      width: 210mm;
+      min-height: 292mm;
+      margin: 0 auto 28px;
+      padding: 16mm;
+      background: radial-gradient(circle at center, #fffdf7 0%, #f9f0df 72%, #efe0c5 100%);
+      box-shadow: 0 14px 40px rgba(45, 30, 20, 0.16);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+
+    .frame-outer {
+      border: 3px double #b68d4c;
+      padding: 8mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .frame-inner {
+      border: 1px solid rgba(182, 141, 76, 0.55);
+      padding: 14mm 12mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .princess .frame-outer { border-color: #c2878e; }
+    .princess .frame-inner { border-color: rgba(194, 135, 142, 0.55); }
+    .knight .frame-outer { border-color: #2f5745; }
+    .knight .frame-inner { border-color: rgba(47, 87, 69, 0.5); }
+
+    .emblem {
+      font-size: 46px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .sub-en {
+      font-family: Georgia, serif;
+      letter-spacing: 3.5px;
+      font-size: 11px;
+      color: #9e7844;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .princess .sub-en { color: #a9636c; }
+    .knight .sub-en { color: #2f5745; }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      letter-spacing: 6px;
+      color: #7b2530;
+    }
+    .knight h1 { color: #1c4434; }
+
+    .divider {
+      width: 140px;
+      height: 2px;
+      margin: 14px auto 24px;
+      background: linear-gradient(90deg, transparent, #c09451, transparent);
+    }
+
+    .recipient {
+      font-size: 20px;
+      margin: 10px 0 22px;
+      font-weight: 700;
+    }
+    .recipient span.name {
+      display: inline-block;
+      min-width: 90px;
+      border-bottom: 1.5px solid #b68d4c;
+      padding: 0 10px 2px;
+      color: #8c2633;
+      font-size: 24px;
+    }
+    .knight .recipient span.name { color: #1c4434; }
+
+    .content {
+      font-size: 17.5px;
+      line-height: 2.15;
+      text-align: justify;
+      text-indent: 2em;
+      max-width: 146mm;
+      margin: 0 auto;
+      color: #412f28;
+    }
+
+    .privileges {
+      margin: 24px auto 14px;
+      max-width: 142mm;
+      padding: 16px 22px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px dashed rgba(182, 141, 76, 0.65);
+      text-align: left;
+    }
+    .privileges h3 {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: 16px;
+      letter-spacing: 3px;
+      color: #8b303a;
+    }
+    .knight .privileges h3 { color: #1f4c3a; }
+    .privileges ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 15px;
+      line-height: 1.95;
+    }
+
+    .footer-sign {
+      margin-top: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 8mm;
+      text-align: left;
+    }
+    .seal {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #b93844, #7e1c26);
+      color: #fae5b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: inset 0 0 0 4px rgba(250, 229, 184, 0.35), 0 4px 12px rgba(126, 28, 38, 0.35);
+      transform: rotate(-8deg);
+    }
+    .knight .seal {
+      background: radial-gradient(circle at 35% 35%, #2f6950, #193e2e);
+      box-shadow: inset 0 0 0 4px rgba(250, 229, 184, 0.35), 0 4px 12px rgba(25, 62, 46, 0.35);
+    }
+    .sign-text {
+      text-align: right;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    @media print {
+      body { background: none; padding: 0; }
+      .toolbar { display: none; }
+      .page { margin: 0; box-shadow: none; width: 210mm; height: 297mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="inputs">
+      <span>妹妹小名：</span>
+      <input id="sisterName" placeholder="例如：糖糖" oninput="syncNames()" />
+      <span>哥哥小名：</span>
+      <input id="brotherName" placeholder="例如：乐乐" oninput="syncNames()" />
+      <span>落款日期：</span>
+      <input id="dateText" value="2026年12月25日" oninput="syncNames()" style="width:130px" />
+    </div>
+    <button class="btn" onclick="window.print()">🖨️ 直接打印两页 A4 诏书（建议彩色）</button>
+  </div>
+
+  <!-- 第一页：3岁妹妹公主加冕诏书 -->
+  <section class="page princess">
+    <div class="frame-outer">
+      <div class="frame-inner">
+        <div>
+          <div class="emblem">👑</div>
+          <div class="sub-en">Royal Proclamation of the Christmas Kingdom</div>
+          <h1>小公主加冕诏书</h1>
+          <div class="divider"></div>
+          <div class="recipient">致我们最闪耀的冬日珍宝：<span class="name" data-sister>小公主</span> 殿下</div>
+          <p class="content">
+            岁末飘雪，圣诞星光为妳点亮。自三年前十二月二十六日妳降临人间起，我们家里便多了一束最甜美、最软糯、最治愈的光。过去这一年，妳迈着小脚丫学会了更多新本领，妳的每一次咯咯大笑、每一个香甜拥抱，都是爸爸妈妈与哥哥收到的最好礼物。
+          </p>
+          <p class="content">
+            值此 2026 年圣诞星光红毯大典之际，特为妳加冕 <strong>「三岁冬日玫瑰小公主」</strong> 尊荣称号，并颁授珍珠小皇冠、星光魔法棒与永不凋零的圣诞玫瑰灯！
+          </p>
+          <div class="privileges">
+            <h3>✦ 三岁小公主专属特权 ✦</h3>
+            <ul>
+              <li>享有今夜红毯最高礼遇、专属公主宝座与爸爸的第一支圆舞曲；</li>
+              <li>享有全家人随时随地无条件拥抱、亲吻与讲睡前童话故事的永久权利；</li>
+              <li>享有由七岁皇家守护骑士（哥哥）一生陪伴与守护的终生荣誉！</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-sign">
+          <div class="seal"><span>圣诞王国</span><span>皇室御印</span></div>
+          <div class="sign-text">
+            <div>颁授人：永远深爱妳的爸爸、妈妈</div>
+            <div data-date>2026年12月25日</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二页：7岁哥哥皇家守护骑士任命书 -->
+  <section class="page knight">
+    <div class="frame-outer">
+      <div class="frame-inner">
+        <div>
+          <div class="emblem">🛡️</div>
+          <div class="sub-en">Royal Knight Commission of the Christmas Kingdom</div>
+          <h1>皇家守护骑士任命书</h1>
+          <div class="divider"></div>
+          <div class="recipient">致勇敢、善良、充满智慧的：<span class="name" data-brother>小王子</span> 骑士</div>
+          <p class="content">
+            平安夜星河璀璨，七年前十二月二十四日妳来到这个世界，让我们第一次懂得了什么是骄傲与牵挂。七岁，是从稚童迈向小小男子汉的重要里程碑。过去一年，妳更加独立、勇敢、有担当，也越来越像一位温柔帅气的大哥哥。
+          </p>
+          <p class="content">
+            值此 2026 年圣诞星光红毯大典之际，特正式晋封妳为 <strong>「七岁皇家首席守护王子与荣耀骑士」</strong>，颁授复古皇冠骑士勋章！愿妳永怀好奇心与勇气，探索广阔世界，守护心中热爱！
+          </p>
+          <div class="privileges">
+            <h3>✦ 七岁皇家骑士专属荣耀与特权 ✦</h3>
+            <ul>
+              <li>拥有今夜牵手护送三岁小公主走过红毯的唯一皇家席位；</li>
+              <li>拥有「七岁一日大当家」特权：挑选一部家庭电影与一款专属圣诞甜点；</li>
+              <li>拥有开启全新一年冒险旅程、收获勇气与智慧成长礼盒的骑士勋章！</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-sign">
+          <div class="seal"><span>荣耀骑士</span><span>星光徽记</span></div>
+          <div class="sign-text">
+            <div>颁授人：永远为你骄傲的爸爸、妈妈</div>
+            <div data-date>2026年12月25日</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function syncNames() {
+      const s = document.getElementById('sisterName').value.trim() || '小公主';
+      const b = document.getElementById('brotherName').value.trim() || '小王子';
+      const d = document.getElementById('dateText').value.trim() || '2026年12月25日';
+      document.querySelectorAll('[data-sister]').forEach(el => el.textContent = s);
+      document.querySelectorAll('[data-brother]').forEach(el => el.textContent = b);
+      document.querySelectorAll('[data-date]').forEach(el => el.textContent = d);
+    }
+  </script>
+</body>
+</html>

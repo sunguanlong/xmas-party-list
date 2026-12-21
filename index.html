@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>圣诞公主王子红毯生日大典 · 手机采购清单</title>
+  <style>
+    :root {
+      --bg: #f9f5f4;
+      --card: #ffffff;
+      --ink: #272022;
+      --muted: #6f6266;
+      --wine: #842331;
+      --forest: #1e4637;
+      --gold: #b88435;
+      --border: #eee1e3;
+      --jd: #e1251b;
+      --tb: #ff5000;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+      padding-bottom: 72px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #4b151e 0%, #842331 55%, #1d4435 100%);
+      color: #fffaf5;
+      padding: 26px 16px 28px;
+      text-align: center;
+    }
+    .hero .tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 229, 190, 0.55);
+      color: #ffe5be;
+      margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 21px; line-height: 1.3; }
+    .hero p { margin: 0; font-size: 13px; opacity: 0.9; }
+
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .prog-info { font-size: 13px; font-weight: 700; color: var(--wine); }
+    .prog-track {
+      flex: 1;
+      height: 7px;
+      background: #f0e3e5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--wine), var(--gold));
+      transition: width 0.25s ease;
+    }
+
+    .wrap { max-width: 760px; margin: 0 auto; padding: 14px 12px 24px; }
+
+    .alert-box {
+      background: #fff;
+      border: 1px solid #ecd6d9;
+      border-left: 4px solid var(--wine);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(80, 25, 35, 0.05);
+    }
+    .alert-box div { margin: 3px 0; }
+    .alert-box strong { color: var(--wine); }
+
+    .gallery-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--forest);
+      margin: 14px 2px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gallery-title span { font-size: 11.5px; color: var(--muted); font-weight: 400; }
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .g-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      cursor: pointer;
+    }
+    .g-card img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+    }
+    .g-card .cap {
+      padding: 6px 8px;
+      font-size: 11.5px;
+      color: #55484b;
+      line-height: 1.35;
+    }
+
+    .sec { margin-top: 18px; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 0 2px 8px;
+    }
+    .sec-head h2 { margin: 0; font-size: 16px; color: var(--forest); }
+    .sec-sub { font-size: 12px; font-weight: 700; color: var(--gold); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(60, 25, 32, 0.04);
+      transition: opacity 0.2s ease;
+    }
+    .card.done { opacity: 0.55; background: #fbfafa; }
+    .card.done .item-title { text-decoration: line-through; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .chk-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      flex: 1;
+    }
+    .chk {
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      accent-color: var(--forest);
+      flex-shrink: 0;
+    }
+    .num {
+      display: inline-block;
+      background: #f5e6e8;
+      color: var(--wine);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .item-title { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+    .spec {
+      margin: 6px 0 9px 28px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .btns {
+      margin-left: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .btn {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn.jd { background: #fff0ef; color: var(--jd); border: 1px solid #f8c6c2; }
+    .btn.tb { background: #fff4ec; color: var(--tb); border: 1px solid #ffd1b5; }
+
+    .local-box {
+      background: #f3f8f5;
+      border: 1px solid #d5e5dc;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 13px;
+    }
+    .local-box h3 { margin: 0 0 8px; font-size: 15px; color: var(--forest); }
+    .local-box p { margin: 6px 0; color: #36453e; }
+
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .dl-btn {
+      text-decoration: none;
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--wine);
+      box-shadow: 0 6px 16px rgba(132, 35, 49, 0.2);
+    }
+    .dl-btn.green { background: var(--forest); box-shadow: 0 6px 16px rgba(30, 70, 55, 0.2); }
+    .dl-btn.gold { grid-column: span 2; background: linear-gradient(135deg, #b88435, #8e5f1e); }
+
+    details {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    summary {
+      font-weight: 700;
+      color: var(--wine);
+      cursor: pointer;
+      font-size: 14.5px;
+    }
+    details ul { padding-left: 18px; margin: 10px 0 0; }
+    details li { margin-bottom: 6px; }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.show { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 78vh; border-radius: 10px; }
+    .lightbox p { color: #f6e7d4; font-size: 13px; margin-top: 12px; text-align: center; }
+    .lightbox .close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="tag">12月25日 · 圣诞双子星家庭红毯大典</div>
+    <h1>👑 3岁公主 &amp; 7岁王子 · 采购执行清单</h1>
+    <p>视觉主题：玫瑰丝绒欧式宫廷圣诞舞会｜预算 ¥500~1,000</p>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="prog-info" id="progText">已买 0 / 15</div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div style="font-size:12px;color:#1e4637;font-weight:700;">12.24前必达</div>
+  </div>
+
+  <main class="wrap">
+    <div class="alert-box">
+      <div><strong>⏰ 到货红线：</strong>务必选京东自营/次日达，确保 <strong>12月24日前全数到货</strong>！</div>
+      <div><strong>🎨 色系铁律：</strong>酒红丝绒 + 莫兰迪粉 + 香槟金 + 松绿（切忌买荧光芭比粉）。</div>
+      <div><strong>📏 服装尺码：</strong>3岁妹妹常规 100cm；7岁哥哥常规 120~130cm（下单前请核对最新身高脚长）。</div>
+    </div>
+
+    <div class="gallery-title">📸 视觉目标效果图 <span>点图可放大，可直接发给蛋糕店</span></div>
+    <div class="gallery">
+      <div class="g-card" onclick="openImg('./img/p2_ball.jpg', '主会场效果：酒红红毯 + 发光玫瑰灯 + 金拱门松枝蝴蝶结 + 白色蕾丝甜品台 + 圣诞树')">
+        <img src="./img/p2_ball.jpg" alt="主会场效果图" />
+        <div class="cap"><strong>图1</strong> 主会场红毯与拱门效果</div>
+      </div>
+      <div class="g-card" onclick="openImg('./img/p4_props.jpg', '加冕道具基准：珍珠迷你皇冠 + 发光魔法棒 + 玻璃罩玫瑰灯 + 闪钻水晶鞋 + 哥哥骑士胸针')">
+        <img src="./img/p4_props.jpg" alt="加冕道具细节" />
+        <div class="cap"><strong>图2</strong> 公主加冕 &amp; 骑士道具</div>
+      </div>
+      <div class="g-card" onclick="openImg('./img/p04_cake.jpg', '双主角蛋糕与火漆信封参考：可发蛋糕店照做（左7岁星空树、右3岁雪花皇冠）')">
+        <img src="./img/p04_cake.jpg" alt="双蛋糕参考" />
+        <div class="cap"><strong>图3</strong> 蛋糕店照做参考（7 &amp; 3）</div>
+      </div>
+      <div class="g-card" onclick="openImg('./img/p3_tea.jpg', '宫廷下午茶甜品台与蝴蝶结圣诞树灵感')">
+        <img src="./img/p3_tea.jpg" alt="甜品台参考" />
+        <div class="cap"><strong>图4</strong> 甜品台茶歇细节灵感</div>
+      </div>
+    </div>
+
+    
+    <section class="sec">
+      <div class="sec-head">
+        <h2>一、红毯与宫廷场景布置</h2>
+        <span class="sec-sub">预估 ¥330~480</span>
+      </div>
+      
+        <div class="card" data-id="m01">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">01</span>
+              <span class="item-title">1.5米加密圣诞树套餐（含灯+挂饰）</span>
+            </label>
+            <span class="price">¥95~140</span>
+          </div>
+          <div class="spec">高1.5m加密款，含暖灯与挂饰，优先【次日达】</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/10125248785054.html" target="_blank" rel="noopener">京东·德双曼次日达</a><a class="btn jd" href="https://item.jd.com/5314869.html" target="_blank" rel="noopener">京东·多美忆1.5m</a><a class="btn tb" href="https://s.taobao.com/search?q=1.5米圣诞树加密套餐带灯" target="_blank" rel="noopener">淘宝同款</a></div>
+        </div>
+        <div class="card" data-id="m02">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">02</span>
+              <span class="item-title">加厚走秀红毯（宽1米）</span>
+            </label>
+            <span class="price">¥25~45</span>
+          </div>
+          <div class="spec">选厚1.5mm+防滑款，客厅剪3~4米铺设，附双面胶</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/10206975106675.html" target="_blank" rel="noopener">京东·素巾1.5mm厚</a><a class="btn jd" href="https://item.jd.com/100069054873.html" target="_blank" rel="noopener">京东·酷依宝红毯</a><a class="btn tb" href="https://s.taobao.com/search?q=加厚红地毯1米宽丝绒走秀" target="_blank" rel="noopener">淘宝同款</a></div>
+        </div>
+        <div class="card" data-id="m03">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">03</span>
+              <span class="item-title">拱门支架 + 派对气球链</span>
+            </label>
+            <span class="price">¥45~85</span>
+          </div>
+          <div class="spec">放红毯尽头正对甜品台，选红金/香槟金/粉白，忌荧光粉</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/100125980560.html" target="_blank" rel="noopener">京东·京唐拱门架</a><a class="btn jd" href="https://item.jd.com/10238471182258.html" target="_blank" rel="noopener">京东·红金气球链</a><a class="btn jd" href="https://item.jd.com/10082670535145.html" target="_blank" rel="noopener">京东·粉紫拱门套</a><a class="btn tb" href="https://www.taobao.com/list/product/top-rated/%E6%8B%B1%E9%97%A8%E9%93%81%E6%9E%B6.htm" target="_blank" rel="noopener">淘宝铁艺拱门</a></div>
+        </div>
+        <div class="card" data-id="m04">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">04</span>
+              <span class="item-title">酒红丝绒蝴蝶结 & 圣诞松枝花环</span>
+            </label>
+            <span class="price">¥35~55</span>
+          </div>
+          <div class="spec">大号50cm×1 + 小号4个装×2 + 花环×1，秒出宫廷感</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/100148477300.html" target="_blank" rel="noopener">京东·50cm酒红结</a><a class="btn jd" href="https://item.jd.com/10238772028708.html" target="_blank" rel="noopener">京东·小蝴蝶结4只</a><a class="btn jd" href="https://item.jd.com/100149464016.html" target="_blank" rel="noopener">京东·松枝红结花环</a><a class="btn tb" href="https://www.taobao.com/list/item/RmkyWEIxcVdKR3BsY1B0YmlRR0pjdz09.htm" target="_blank" rel="noopener">淘宝丝绒带</a></div>
+        </div>
+        <div class="card" data-id="m05">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">05</span>
+              <span class="item-title">发光玫瑰小夜灯（红毯路引 × 2盏）</span>
+            </label>
+            <span class="price">¥50~85</span>
+          </div>
+          <div class="spec">美女与野兽同款，选带电池防摔罩，仪式后放妹妹床头当夜灯</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/10227668152458.html" target="_blank" rel="noopener">京东·玫瑰小夜灯</a><a class="btn jd" href="https://item.jd.com/100059708790.html" target="_blank" rel="noopener">京东·三色水晶灯</a><a class="btn jd" href="https://item.jd.com/4425515.html" target="_blank" rel="noopener">京东·小王子玫瑰</a></div>
+        </div>
+        <div class="card" data-id="m06">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">06</span>
+              <span class="item-title">摇摆仿真 LED 电子蜡烛（4~6支）</span>
+            </label>
+            <span class="price">¥30~50</span>
+          </div>
+          <div class="spec">沿红毯两侧摆开，无明火绝对安全不烫伤宝宝</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/10139295470102.html" target="_blank" rel="noopener">京东·东之天地摇摆烛</a><a class="btn jd" href="https://www.jd.com/jiage/1620a679f0786500408b.html" target="_blank" rel="noopener">京东·遥控蜡烛合集</a><a class="btn tb" href="https://www.taobao.com/list/product/top-rated/%E9%81%A5%E6%8E%A7%E7%94%B5%E5%AD%90%E8%9C%A1%E7%83%9B%E7%81%AF.htm" target="_blank" rel="noopener">淘宝遥控蜡烛</a></div>
+        </div>
+        <div class="card" data-id="m07">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">07</span>
+              <span class="item-title">白色蕾丝桌布 + 三层甜品架</span>
+            </label>
+            <span class="price">¥50~75</span>
+          </div>
+          <div class="spec">150×180cm桌布盖餐桌变甜品台，摆草莓和茶歇</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/10212617565280.html" target="_blank" rel="noopener">京东·QBILY蕾丝布</a><a class="btn jd" href="https://item.jd.com/10100377999152.html" target="_blank" rel="noopener">京东·金色三层架</a><a class="btn jd" href="https://item.jd.com/10232990999688.html" target="_blank" rel="noopener">京东·皇冠三层盘</a></div>
+        </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2>二、3岁公主 & 7岁王子盛装穿搭</h2>
+        <span class="sec-sub">预估 ¥220~350</span>
+      </div>
+      
+        <div class="card" data-id="m08">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">08</span>
+              <span class="item-title">3岁妹妹：红色丝绒蓬蓬公主裙</span>
+            </label>
+            <span class="price">¥85~130</span>
+          </div>
+          <div class="spec">常规拍100cm（按实际身高调），选内衬亲肤/加绒</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/100225333489.html" target="_blank" rel="noopener">京东·LUSON红丝绒</a><a class="btn jd" href="https://item.jd.com/100308180432.html" target="_blank" rel="noopener">京东·英氏红纱裙</a><a class="btn jd" href="https://item.jd.com/100452903530.html" target="_blank" rel="noopener">京东·芭比加绒裙</a><a class="btn tb" href="https://guangtao.taobao.com/product-4f410e6d5ffc395532204dc1d558d5bd4607a8e6799cba419d5b4a61b8eb2116.html" target="_blank" rel="noopener">淘宝同款</a></div>
+        </div>
+        <div class="card" data-id="m09">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">09</span>
+              <span class="item-title">3岁妹妹：皇冠 + 发光魔法棒礼盒</span>
+            </label>
+            <span class="price">¥35~55</span>
+          </div>
+          <div class="spec">轻巧圆润带声光款，适合3岁头围不夹头、安全无毛刺</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/100033760180.html" target="_blank" rel="noopener">京东·奥智嘉礼盒</a><a class="btn jd" href="https://item.jd.com/100106453529.html" target="_blank" rel="noopener">京东·尚美贝贝权杖</a><a class="btn jd" href="https://item.jd.com/100222415681.html" target="_blank" rel="noopener">京东·康迪拉仙女棒</a></div>
+        </div>
+        <div class="card" data-id="m10">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">10</span>
+              <span class="item-title">3岁妹妹：软底水晶公主鞋（可选）</span>
+            </label>
+            <span class="price">¥0~95</span>
+          </div>
+          <div class="spec">按净脚长+0.8cm选魔术贴款（家有白/红小皮鞋可省！）</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/10218827081007.html" target="_blank" rel="noopener">京东·百丽追光银</a><a class="btn jd" href="https://item.jd.com/100032683247.html" target="_blank" rel="noopener">京东·斯纳菲水晶鞋</a><a class="btn jd" href="https://item.jd.com/100200370904.html" target="_blank" rel="noopener">京东·芭比粉水晶鞋</a></div>
+        </div>
+        <div class="card" data-id="m11">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">11</span>
+              <span class="item-title">7岁哥哥：王子披风/西装 + 骑士胸针</span>
+            </label>
+            <span class="price">¥45~120</span>
+          </div>
+          <div class="spec">120~130cm；省钱选披风+胸针，复穿选藏青四件套西装</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/10196871972024.html" target="_blank" rel="noopener">京东·红丝绒披风</a><a class="btn jd" href="https://item.jd.com/10217405483969.html" target="_blank" rel="noopener">京东·皇冠骑士胸针</a><a class="btn jd" href="https://item.jd.com/10043439317768.html" target="_blank" rel="noopener">京东·藏青四件套</a><a class="btn tb" href="https://www.taobao.com/list/product/%E7%8E%8B%E5%AD%90%E6%8A%AB%E9%A3%8E.htm" target="_blank" rel="noopener">淘宝王子披风</a></div>
+        </div>
+    </section>
+    <section class="sec">
+      <div class="sec-head">
+        <h2>三、「看表演」魔术泡泡 & 仪式耗材</h2>
+        <span class="sec-sub">预估 ¥110~150</span>
+      </div>
+      
+        <div class="card" data-id="m12">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">12</span>
+              <span class="item-title">表演①：赤手摘星充电发光拇指灯</span>
+            </label>
+            <span class="price">¥18~28</span>
+          </div>
+          <div class="spec">1对（红/白光充电款），关灯摘树上星光送妹妹，5分钟学会</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/10231269919747.html" target="_blank" rel="noopener">京东·MPPMCK充电款</a><a class="btn jd" href="https://item.jd.com/10240458441702.html" target="_blank" rel="noopener">京东·艾风格超亮款</a></div>
+        </div>
+        <div class="card" data-id="m13">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">13</span>
+              <span class="item-title">表演②：魔棒变花 / 亲子魔术礼盒</span>
+            </label>
+            <span class="price">¥35~65</span>
+          </div>
+          <div class="spec">演完变花送妹妹，礼盒正好留给7岁哥哥当圣诞礼物玩</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/10238615533429.html" target="_blank" rel="noopener">京东·DEERC 24道具</a><a class="btn jd" href="https://item.jd.com/100186183667.html" target="_blank" rel="noopener">京东·斯纳恩魔术盒</a><a class="btn jd" href="https://item.jd.com/10162621946254.html" target="_blank" rel="noopener">京东·魔棒变花套</a></div>
+        </div>
+        <div class="card" data-id="m14">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">14</span>
+              <span class="item-title">全自动仙女棒电动泡泡机</span>
+            </label>
+            <span class="price">¥25~40</span>
+          </div>
+          <div class="spec">带泡泡液防漏密封款，走红毯和魔术高潮吹泡泡雨绝美</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/100308598660.html" target="_blank" rel="noopener">京东·斯纳恩仙女棒</a><a class="btn jd" href="https://item.jd.com/100329943100.html" target="_blank" rel="noopener">京东·尚美贝贝泡泡棒</a></div>
+        </div>
+        <div class="card" data-id="m15">
+          <div class="card-top">
+            <label class="chk-wrap">
+              <input type="checkbox" class="chk" />
+              <span class="num">15</span>
+              <span class="item-title">金色数字蜡烛 3 & 7 + 火漆套装</span>
+            </label>
+            <span class="price">¥35~55</span>
+          </div>
+          <div class="spec">兄妹分开吹3与7蜡烛；火漆用来封爸妈祝福信与诏书</div>
+          <div class="btns"><a class="btn jd" href="https://item.jd.com/100109801310.html" target="_blank" rel="noopener">京东·极度空间3D金烛</a><a class="btn jd" href="https://item.jd.com/100097992172.html" target="_blank" rel="noopener">京东·TouchFish火漆盒</a><a class="btn jd" href="https://item.jd.com/10240705304979.html" target="_blank" rel="noopener">京东·空白圣旨卷轴</a></div>
+        </div>
+    </section>
+
+    <section class="sec">
+      <div class="local-box">
+        <h3>🎂 本地同步采买 &amp; 蛋糕预订项（不含在上述预算内）</h3>
+        <p><strong>1. 双主角 4 寸蛋糕（12.25 15:00 取货）：</strong>订 2 个 4 寸小蛋糕——妹妹款（粉白珍珠蝴蝶结+小皇冠，插 <strong>3</strong>）+ 哥哥款（深蓝星空松树/胡桃夹子风，插 <strong>7</strong>），直接把上方图1/图3发蛋糕店照做！</p>
+        <p><strong>2. 超市茶歇：</strong>草莓1盒、棉花糖、热可可粉、粉红无酒精气泡苹果汁（倒高脚杯当“公主香槟”）、圣诞小饼干。</p>
+        <p><strong>3. 备用电池 &amp; 打印：</strong>5号/7号电池各8节；用厚 A4 纸彩色打印两张加冕诏书。</p>
+      </div>
+    </section>
+
+    <details>
+      <summary>🎤 查看活动四幕流程与避坑 6 条铁律（点开）</summary>
+      <ul>
+        <li><strong>第一幕·走红毯：</strong>关客厅主白灯，只留树灯/玫瑰灯/电子蜡烛，放《花之圆舞曲》，泡泡机齐发，哥哥牵妹妹走红毯 → 宣读双诏书 → 哥哥递皇冠为妹妹加冕 → 爸爸抱妹妹跳 30 秒圆舞曲！</li>
+        <li><strong>第二幕·看表演：</strong>① 爸爸“赤手摘星+魔棒变花”魔术；② 爸妈戴圣诞帽 1 分钟欢乐快闪舞；③ 电视投屏今年成长照片微电影！</li>
+        <li><strong>第三幕·许愿收礼物：</strong>主持人采访兄妹新岁愿望录像 → 家人依次献礼拆礼 → 封存爸妈火漆祝福信。</li>
+        <li><strong>第四幕·分蛋糕：</strong>先点 7 号蜡烛哥哥单独许愿吹灭，再点 3 号蜡烛妹妹单独许愿吹灭 → 两位小主角亲手给爸妈长辈分第一块蛋糕！</li>
+        <li><strong>避坑提醒：</strong>地摆蜡烛必须全 LED 电子款禁明火；公主裙内穿纯棉白打底防磨；12.23~24 收货后务必提前通电试亮！</li>
+      </ul>
+    </details>
+
+    <div class="dl-grid">
+      <a class="dl-btn" href="./procurement_list.pdf" target="_blank">📄 下载 PDF 交接单</a>
+      <a class="dl-btn green" href="./procurement_list.docx" download>📝 下载 Word 可填表</a>
+      <a class="dl-btn gold" href="./scrolls.html" target="_blank">📜 打开《公主加冕诏书 &amp; 骑士任命书》（填小名即打印）</a>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lb" onclick="closeImg()">
+    <span class="close">&times;</span>
+    <img id="lbImg" src="" alt="" />
+    <p id="lbCap"></p>
+  </div>
+
+  <script>
+    const KEY = 'xmas_mobile_buy_v1';
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    const cards = document.querySelectorAll('.card');
+    function sync() {
+      let n = 0, st = {};
+      cards.forEach(c => {
+        const cb = c.querySelector('.chk');
+        if (cb.checked) { c.classList.add('done'); n++; st[c.dataset.id] = true; }
+        else c.classList.remove('done');
+      });
+      document.getElementById('progText').textContent = `已买 ${n} / ${cards.length}`;
+      document.getElementById('progFill').style.width = `${Math.round(n / cards.length * 100)}%`;
+      localStorage.setItem(KEY, JSON.stringify(st));
+    }
+    cards.forEach(c => {
+      const cb = c.querySelector('.chk');
+      if (saved[c.dataset.id]) cb.checked = true;
+      cb.addEventListener('change', sync);
+    });
+    sync();
+    function openImg(src, cap) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lbCap').textContent = cap;
+      document.getElementById('lb').classList.add('show');
+    }
+    function closeImg() {
+      document.getElementById('lb').classList.remove('show');
+    }
+  </script>
+</body>
+</html>
